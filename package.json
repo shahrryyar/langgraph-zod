@@ -37,6 +37,10 @@
     "api-validation",
     "schema"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahrryyar/langgraph-zod.git"
+  },
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.33.0"

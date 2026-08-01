@@ -206,6 +206,12 @@ npx langgraph-zod diff ./schemas.v1.ts ./schemas.v2.ts
 
 ---
 
+## 🔗 Repository
+
+https://github.com/shahrryyar/langgraph-zod
+
+---
+
 ## 📜 License
 
 ISC © 2026
