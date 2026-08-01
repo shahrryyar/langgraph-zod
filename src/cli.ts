@@ -3,7 +3,18 @@
 
 import { generateOpenAPISpec } from "./openapi";
 import { GraphSchemaRegistry } from "./registry";
-import { z } from "zod";
+import createJITI from "jiti";
+
+const jiti = createJITI(__filename, { interopDefault: true });
+
+function loadUserModule(filePath: string): any {
+  const fullPath = require("path").resolve(process.cwd(), filePath);
+  try {
+    return jiti(fullPath);
+  } catch {
+    return require(fullPath);
+  }
+}
 
 export async function runCLI(args: string[]) {
   const command = args[0];
@@ -16,7 +27,7 @@ export async function runCLI(args: string[]) {
     $ npx langgraph-zod <command> [options]
 
   Commands:
-    openapi <file> [--out spec.json]  Export OpenAPI 3.1 schema from exported graph schemas
+    openapi <file> [--out spec.json]  Export OpenAPI 3.1 schema from exported graph schemas (.ts or .js)
     diff <fileA> <fileB>              Compare two schema definitions and highlight breaking changes
     help                              Show this help message
 
@@ -38,8 +49,7 @@ export async function runCLI(args: string[]) {
     }
 
     try {
-      const fullPath = require("path").resolve(process.cwd(), filePath);
-      const mod = require(fullPath);
+      const mod = loadUserModule(filePath);
       const schemas = mod.schemas || mod.default || mod;
 
       if (!schemas.inputSchema || !schemas.outputSchema) {
@@ -76,10 +86,8 @@ export async function runCLI(args: string[]) {
     }
 
     try {
-      const pathA = require("path").resolve(process.cwd(), fileA);
-      const pathB = require("path").resolve(process.cwd(), fileB);
-      const modA = require(pathA);
-      const modB = require(pathB);
+      const modA = loadUserModule(fileA);
+      const modB = loadUserModule(fileB);
 
       const schemasA = modA.schemas || modA.default || modA;
       const schemasB = modB.schemas || modB.default || modB;

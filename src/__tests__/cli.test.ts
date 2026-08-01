@@ -15,7 +15,7 @@ describe("CLI Tool Integration", () => {
   });
 
   it("generates OpenAPI spec file via openapi command", async () => {
-    const fixturePath = path.resolve(__dirname, "./fixtures/v1.js");
+    const fixturePath = path.resolve(__dirname, "./fixtures/v1.ts");
     const outPath = path.resolve(__dirname, "./fixtures/output-spec.json");
 
     if (fs.existsSync(outPath)) {
@@ -37,8 +37,8 @@ describe("CLI Tool Integration", () => {
   });
 
   it("detects breaking changes via diff command", async () => {
-    const v1Path = path.resolve(__dirname, "./fixtures/v1.js");
-    const v2Path = path.resolve(__dirname, "./fixtures/v2.js");
+    const v1Path = path.resolve(__dirname, "./fixtures/v1.ts");
+    const v2Path = path.resolve(__dirname, "./fixtures/v2.ts");
 
     const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const exitSpy = vi.spyOn(process, "exit").mockImplementation((code?: string | number | null | undefined): never => {
