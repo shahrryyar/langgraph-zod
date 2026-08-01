@@ -1,0 +1,43 @@
+{
+  "name": "langgraph-zod",
+  "version": "0.1.0",
+  "description": "Extract production API boundary Zod schemas directly from LangGraphJS graph definitions.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "bin": {
+    "langgraph-zod": "./bin/langgraph-zod.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@langchain/langgraph": ">=0.2.0",
+    "zod": ">=3.20.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@langchain/langgraph": "^0.2.0",
+    "@types/node": "^26.1.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "keywords": [
+    "langgraph",
+    "zod",
+    "langchain",
+    "agents",
+    "api-validation",
+    "schema"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0"
+}
