@@ -9,9 +9,7 @@
     "dist",
     "bin"
   ],
-  "bin": {
-    "langgraph-zod": "./bin/langgraph-zod.js"
-  },
+  "bin": "./bin/langgraph-zod.js",
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean --minify --sourcemap",
     "test": "vitest run",
