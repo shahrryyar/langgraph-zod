@@ -1,6 +1,6 @@
 {
   "name": "langgraph-zod",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Extract production API boundary Zod schemas directly from LangGraphJS graph definitions.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -13,7 +13,7 @@
     "langgraph-zod": "./bin/langgraph-zod.js"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean --minify --sourcemap",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

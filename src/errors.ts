@@ -136,6 +136,29 @@ export class LLMOutputError extends Error {
 }
 
 /**
+ * Thrown when a streaming event/chunk fails validation and the stream is
+ * configured with `onInvalid: "throw"` instead of the default drop policy.
+ */
+export class StreamValidationError extends SchemaValidationError {
+  public override readonly code = "STREAM_VALIDATION_ERROR";
+  public readonly eventName?: string;
+
+  constructor(
+    eventName: string | undefined,
+    details: ValidationErrorDetail[],
+    options?: { cause?: Error }
+  ) {
+    super(
+      `Stream event validation failed${eventName ? ` for "${eventName}"` : ""} with ${details.length} error(s)`,
+      details,
+      options
+    );
+    this.name = "StreamValidationError";
+    this.eventName = eventName;
+  }
+}
+
+/**
  * Thrown when a schema registry operation fails (e.g. duplicate name+version).
  */
 export class RegistryError extends Error {

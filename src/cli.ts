@@ -10,7 +10,7 @@ export async function runCLI(args: string[]) {
 
   if (!command || command === "--help" || command === "-h" || command === "help") {
     console.log(`
-  langgraph-zod CLI Tool v0.1.0
+  langgraph-zod CLI Tool v0.2.0
 
   Usage:
     $ npx langgraph-zod <command> [options]
